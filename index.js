@@ -1,70 +1,56 @@
-const swiper = new Swiper('.swiper', {
-    // Optional parameters
-     
+// Testimonial slider (guarded so the page still works if the Swiper CDN fails to load)
+if (typeof Swiper !== 'undefined') {
+  new Swiper('.swiper', {
     loop: true,
-
-    autoplay: {
-      delay:  3000,
-      disableOnInteraction: false,
-    },
-  
-    // If we need pagination
-    pagination: {
-      el: '.swiper-pagination',
-    },
-  
-    // Navigation arrows
-    
-  
-    // And if we need scrollbar
-   
-  });
-
-
-  // Get all sections that have an ID defined
-const sections = document.querySelectorAll("section[id]");
-
-// Add an event listener listening for scroll
-window.addEventListener("scroll", navHighlighter);
-
-function navHighlighter() {
-  
-  // Get current scroll position
-  let scrollY = window.pageYOffset;
-  
-  // Now we loop through sections to get height, top and ID values for each
-  sections.forEach(current => {
-    const sectionHeight = current.offsetHeight;
-  
-    // Original:
-    // const sectionTop = current.offsetTop - 50;
-    //  
-    // Alex Turnwall's update:
-    // Updated original line (above) to use getBoundingClientRect instead of offsetTop, based on:
-    // https://plainjs.com/javascript/styles/get-the-position-of-an-element-relative-to-the-document-24/
-    // https://newbedev.com/difference-between-getboundingclientrect-top-and-offsettop
-    // This allows the use of sections inside a relative parent, which I'm not using here, but needed for a project
-    //
-    const sectionTop = (current.getBoundingClientRect().top + window.pageYOffset) - 70;
-    sectionId = current.getAttribute("id");
-    
-    /*
-    - If our current scroll position enters the space where current section on screen is, add .active class to corresponding navigation link, else remove it
-    - To know which link needs an active class, we use sectionId variable we are getting while looping through sections as an selector
-    */
-    if (
-      scrollY > sectionTop &&
-      scrollY <= sectionTop + sectionHeight
-    ){
-      document.querySelector(" nav a[href*=" + sectionId + "]").classList.add("active");
-    } else {
-      document.querySelector(" nav a[href*=" + sectionId + "]").classList.remove("active");
-    }
+    observer: true,
+    observeParents: true,
+    autoplay: { delay: 3000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true },
   });
 }
 
+// Highlight the nav link for the section currently in view
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav ul a');
 
+function navHighlighter() {
+  const scrollY = window.pageYOffset;
 
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top + scrollY - 120;
+    const link = document.querySelector('nav a[href="#' + section.id + '"]');
+    if (!link) return; // sections without a nav link (was crashing here)
+    link.classList.toggle('active', scrollY > top && scrollY <= top + section.offsetHeight);
+  });
+}
 
-  
-  
+window.addEventListener('scroll', navHighlighter, { passive: true });
+navHighlighter();
+
+// Mobile menu
+const toggle = document.querySelector('.nav_toggle');
+const menu = document.getElementById('nav_menu');
+
+toggle.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+navLinks.forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+// Subscribe form (no backend yet: validates and confirms instead of reloading the page)
+const form = document.getElementById('subscribe_form');
+const msg = document.getElementById('form_msg');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('subscribe_email');
+  if (email.checkValidity() && email.value.trim()) {
+    msg.textContent = 'Thanks for subscribing!';
+    form.reset();
+  } else {
+    msg.textContent = 'Please enter a valid email address.';
+  }
+});

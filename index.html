@@ -4,14 +4,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
     <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet"> 
-    <link href="https://fonts.googleapis.com/css2?family=Lato&family=Raleway&display=swap" rel="stylesheet"> 
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
 
     <title>Greenville</title>
 </head>
@@ -19,14 +14,16 @@
     
     <nav>
         <div class="school_logo_container">
-          <img src="school_logo.png" alt="">
+          <img src="school_logo.png" alt="Greenville school logo">
         </div>
-        <ul>
+        <button class="nav_toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+        <ul id="nav_menu">
             <li><a href="#section_home">HOME</a></li>
             <li><a href="#section_career">CAREER</a></li>
             <li><a href="#care_for_us">CARE ABOUT US</a></li>
             <li><a href="#fourth_section">OPENING</a></li>
             <li><a href="#fifth_section">SCHOOL COURSES</a></li>
+            <li><a href="#sixth_section">ALUMNI</a></li>
         </ul>   
     </nav>
 
@@ -34,7 +31,7 @@
         
         <div class="home_info">
             <h2>Creating our Children's future</h2>
-            <p>Our mission is to inspire a maplifelonglove of learning with a focus on scholarship. For 23 years of existence,Ed hasmore.</p>
+            <p>Our mission is to inspire a lifelong love of learning with a focus on scholarship. For 23 years of existence, Greenville has helped students grow into confident, capable adults.</p>
             <div class="home_button_container"><button>Learn more</button></div>
         </div>
 
@@ -49,28 +46,28 @@
 
         <div class ="box_container">
             <div class="box">
-                <img src="cheap_logo.png" alt="">
+                <img src="cheap_logo.png" alt="Affordability">
                 <h3>Affordability</h3>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing</p>
 
             </div>
 
             <div class="box">
-                <img src="icons8-guarantee-48.png" alt="">
+                <img src="icons8-guarantee-48.png" alt="Accreditation">
                 <h3>Accreditation</h3>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing</p>
                 
             </div>
 
             <div class="box">
-                <img src="icons8-schedule-48.png" alt="">
+                <img src="icons8-schedule-48.png" alt="School programs">
                 <h3>School Programs</h3>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing</p>
                 
             </div>
 
             <div class="box">
-                <img src="icons8-system-information-48.png" alt="">
+                <img src="icons8-system-information-48.png" alt="Track record">
                 <h3>Track Record</h3>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing</p>
                 
@@ -85,15 +82,15 @@
         <div class="care_for_us_first_container">
             <p class="care_about_us_p">Care About Us</p>
            <div class="containers">
-            <h2>Where Learning Begin </h2>
+            <h2>Where Learning Begins</h2>
             <p>Building a strong sense of community in Greenville school
-                Community - Building Approaches</p>
+                Community-Building Approaches</p>
             </div>
 
             <div class="extra_container">
             <div class="containers1">
        
-               <img src="shield.png" alt="">
+               <img src="shield.png" alt="Security">
                <h3>Best Security Services</h3>
            </div>
             
@@ -102,7 +99,7 @@
             
            <div class="extra_container">
            <div class="containers2">
-               <img src="cloud.png" alt="">
+               <img src="cloud.png" alt="Online services">
                <h3>Online Info Services</h3>
            </div>
              
@@ -144,7 +141,7 @@
         <div class="fourth_section_box_container">
             <div class="box1">
                 <div>
-                  <img src="icons8-clock-96.png" alt="" class="fourth_section_icons">
+                  <img src="icons8-clock-96.png" alt="" aria-hidden="true" class="fourth_section_icons">
                   <h2>Opening Times</h2>
                 </div>
 
@@ -160,10 +157,10 @@
 
             <div class="box2">
                 <div class="box2_header">
-                    <img src="icons8-phone-96.png" alt="" class="fourth_section_icons">
+                    <img src="icons8-phone-96.png" alt="" aria-hidden="true" class="fourth_section_icons">
                     <h2>Call For Us</h2>
                 </div>
-                <p class="box_2_p1">09305479657</p>
+                <p class="box_2_p1"><a href="tel:09305479657">09305479657</a></p>
                 <p class="box_2_p2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo consectetur, saepe dolores aliquam deleniti non similique,</p>
                 <p class="know_more">Know more</p>
                 
@@ -171,19 +168,19 @@
 
             <div class="box3">
                 <div class="box3_header">
-                  <img src="icons8-renew-96.png" alt="" class="fourth_section_icons">
+                  <img src="icons8-renew-96.png" alt="" aria-hidden="true" class="fourth_section_icons">
                   <h2>Subscribe Here</h2>
                 </div>
-                <form action="" class="box3_form">
-                    <input type="text" class="textbox1">
+                <form class="box3_form" id="subscribe_form" novalidate>
+                    <label for="subscribe_email" class="visually_hidden">Email address</label>
+                    <input type="email" id="subscribe_email" class="textbox1" placeholder="Your email" required>
+                    <p class="form_msg" id="form_msg" role="status"></p>
 
                     <div class="box3_button_container">
-                        <button class="box3_button">Submit</button>
+                        <button type="submit" class="box3_button">Submit</button>
                     </div>
                 </form>
             </div>
-
-        </div>
 
         </div>
 
@@ -192,11 +189,11 @@
 
     <section id="fifth_section">
 
-        <p class="fifth_section_header">What do you want to learn today?</p>
+        <h2 class="fifth_section_header">What do you want to learn today?</h2>
         <div class="fifth_section_box_container">
 
         <div class="fifth_section_box">
-            <img src="courses_image_1.jpg" alt="" class="fifth_section_box_img1">
+            <img src="courses_image_1.jpg" alt="" loading="lazy" class="fifth_section_box_img1">
             <div class="courses_text_container">
             <h3>Lorem ipsum dolor sit amet consectetur  </h3>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam earum, fuga beatae officia ducimus</p>
@@ -205,7 +202,7 @@
         </div>
 
         <div class="fifth_section_box">
-            <img src="pexels-liza-summer-6347914.jpg" alt="" class="fifth_section_box_img1">
+            <img src="pexels-liza-summer-6347914.jpg" alt="" loading="lazy" class="fifth_section_box_img1">
             <div class="courses_text_container">
             <h3>Lorem ipsum dolor sit amet consectetur  </h3>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam earum, fuga beatae officia ducimus</p>
@@ -214,7 +211,7 @@
         </div>
 
         <div class="fifth_section_box">
-            <img src="pexels-katerina-holmes-5905709.jpg" alt="" class="fifth_section_box_img1">
+            <img src="pexels-katerina-holmes-5905709.jpg" alt="" loading="lazy" class="fifth_section_box_img1">
             <div class="courses_text_container">
             <h3>Lorem ipsum dolor sit amet consectetur  </h3>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam earum, fuga beatae officia ducimus</p>
@@ -223,7 +220,7 @@
         </div>
 
         <div class="fifth_section_box">
-            <img src="pexels-charlotte-may-5965839.jpg" alt="" class="fifth_section_box_img1">
+            <img src="pexels-charlotte-may-5965839.jpg" alt="" loading="lazy" class="fifth_section_box_img1">
             <div class="courses_text_container">
             <h3>Lorem ipsum dolor sit amet consectetur  </h3>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam earum, fuga beatae officia ducimus</p>
@@ -232,7 +229,7 @@
         </div>
 
         <div class="fifth_section_box">
-            <img src="pexels-monstera-6238120.jpg" alt="" class="fifth_section_box_img1">
+            <img src="pexels-monstera-6238120.jpg" alt="" loading="lazy" class="fifth_section_box_img1">
             <div class="courses_text_container">
             <h3>Lorem ipsum dolor sit amet consectetur  </h3>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam earum, fuga beatae officia ducimus</p>
@@ -241,7 +238,7 @@
         </div>
 
         <div class="fifth_section_box">
-            <img src="pexels-monstera-6281915.jpg" alt="" class="fifth_section_box_img1">
+            <img src="pexels-monstera-6281915.jpg" alt="" loading="lazy" class="fifth_section_box_img1">
               <div class="courses_text_container"> 
               <h3>Lorem ipsum dolor sit amet consectetur  </h3>
               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam earum, fuga beatae officia ducimus</p>
@@ -257,11 +254,11 @@
         
         <div class="sixth_section_header_box">
  
-             <img src="u1.png" alt="" class ="school_logos">
-            <img src="u2.png" alt="" class ="school_logos">
-            <img src="u3.png" alt="" class ="school_logos">
-            <img src="u4.png" alt="" class ="school_logos">
-            <img src="u5.png" alt="" class ="school_logos">  
+             <img src="u1.png" alt="Partner university logo" class ="school_logos">
+            <img src="u2.png" alt="Partner university logo" class ="school_logos">
+            <img src="u3.png" alt="Partner university logo" class ="school_logos">
+            <img src="u4.png" alt="Partner university logo" class ="school_logos">
+            <img src="u5.png" alt="Partner university logo" class ="school_logos">  
 
         </div>
 
@@ -282,12 +279,11 @@
                 <p class="testimony">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit,</p>
               </div>
               <div class="swiper-slide"> 
-                <img src="pexels-sindre-strøm-1040881.jpg" alt="" class="testimonial_prof">
+                <img src="pexels-sindre-strom-1040881.jpg" alt="" class="testimonial_prof">
                 <h3 class="name">Micheal Jordan</h3>
                 <p class="work_title">Alumni</p>
                 <p class="testimony">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit, temporibus? Molestiae nostrum</p>
               </div>
-              ...
             </div>
             <!-- If we need pagination -->
             <div class="swiper-pagination"></div>
@@ -304,20 +300,18 @@
 
 
     <footer>
-        <h2>All Rights Reserve 2022</h2>
+        <h2>&copy; 2022 Greenville. All Rights Reserved.</h2>
         <div class="footer_icons">
-            <img src="icons8-facebook-48.png" alt="">
-            <img src="icons8-twitter-48.png" alt="">
-            <img src="icons8-youtube-48.png" alt="">
+            <img src="icons8-facebook-48.png" alt="Facebook">
+            <img src="icons8-twitter-48.png" alt="Twitter">
+            <img src="icons8-youtube-48.png" alt="YouTube">
         </div>
     </footer>
 
 
     
     
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="index.js"></script>
 </body>
-
-<script src="index.js">
-
-</script>
 </html>
